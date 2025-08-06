@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('abrir/assets/img/white_wood.jpg') no-repeat center center/cover;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .carta {
+            width: 500px;
+            height: 400px;
+            background: url('carta.png') no-repeat center center/cover;
+            position: relative;
+            transition: transform 1s ease-in-out;
+        }
+        .bajar {
+            transform: translateY(100vh) scale(1.1);
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #ff4081;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="carta" id="carta"></div>
+        <button onclick="abrirCarta()">Abrir</button>
+    </div>
+    <script>
+        function abrirCarta() {
+            let carta = document.getElementById('carta');
+            carta.classList.add('bajar');
+            setTimeout(() => {
+                window.location.href = 'abrir/index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
